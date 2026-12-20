@@ -4,9 +4,9 @@ Backend engineer fluent in Go and Python, seeking internships in backend, full-s
 
 ## Stack
 
-**Backend:** Go, Python, SQL, MySQL, PostgreSQL
-**Data and ML:** NumPy, pandas, scikit-learn, PyTorch, Matplotlib, Seaborn
-**Tools:** Git, Linux, Docker, pytest
+- **Backend:** Go, Python, SQL, MySQL, PostgreSQL
+- **Data and ML:** NumPy, pandas, scikit-learn, PyTorch, Matplotlib, Seaborn
+- **Tools:** Git, Linux, Docker, pytest
 
 ## Open source
 
