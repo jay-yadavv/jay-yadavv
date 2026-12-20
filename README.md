@@ -2,6 +2,8 @@
 
 Go & Python backend engineer. Open to **backend, full-stack, and AI/ML internships**.
 
+`Go` · `Python` · `TypeScript` · `React` · `MySQL` · `pandas`
+
 ## Engineering
 
 ### Shipped — [Fleet](https://github.com/fleetdm/fleet)
