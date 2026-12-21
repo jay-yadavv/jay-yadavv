@@ -1,17 +1,19 @@
-# Jay
+# Hi, I'm Jay
 
-Backend engineer fluent in Go and Python, seeking internships in backend, full-stack and AI/ML engineering.
+Backend engineer working with Go and Python, focused on building reliable backend systems.
 
-## Stack
+## Tech Stack
 
 - **Backend:** Go, Python, SQL, MySQL, PostgreSQL
-- **Data and ML:** NumPy, pandas, scikit-learn, PyTorch, Matplotlib, Seaborn
-- **Tools:** Git, Linux, Docker, pytest
+- **Data & Machine Learning:** NumPy, pandas, scikit-learn, PyTorch, Matplotlib, Seaborn
+- **Tools & Infrastructure:** Git, Linux, Docker, pytest
 
-## Open source
+## Open Source Contributions
 
-- [Fleet](https://github.com/fleetdm/fleet): upstream patches to an open-source device management platform, spanning version-comparison semantics, GitOps validation, software inventory reconciliation and host-search state. [All pull requests](https://github.com/fleetdm/fleet/pulls?q=is%3Apr+author%3Ajay-yadavv) · [Merged](https://github.com/fleetdm/fleet/pulls?q=is%3Apr+is%3Amerged+author%3Ajay-yadavv)
+- **[Fleet](https://github.com/fleetdm/fleet):** Contributing upstream patches to an open-source device management platform. My contributions span version comparison semantics, GitOps validation, software inventory reconciliation, and host search state management.
+  - [All Pull Requests](https://github.com/fleetdm/fleet/pulls?q=is%3Apr+author%3Ajay-yadavv)
+  - [Merged Pull Requests](https://github.com/fleetdm/fleet/pulls?q=is%3Apr+is%3Amerged+author%3Ajay-yadavv)
 
-## Learning
+## Currently Learning
 
-Go concurrency idioms and distributed systems design.
+Deepening my understanding of Go concurrency patterns and distributed systems design.
