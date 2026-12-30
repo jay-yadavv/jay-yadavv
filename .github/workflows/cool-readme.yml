@@ -1,51 +1,73 @@
-# Adapted from github-cool-readme's MIT-licensed example workflow.
+# Adapted from the MIT-licensed github-cool-readme example.
 name: Update README cards
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - cool-readme.yml
+      - .github/workflows/cool-readme.yml
   schedule:
     - cron: '39 */6 * * *'
   workflow_dispatch:
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: cool-readme-cards
   cancel-in-progress: false
 
 jobs:
-  cards:
+  generate:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
     steps:
-      - name: Check card configuration
-        id: config
-        shell: bash
-        env:
-          CARDS_TOKEN: ${{ secrets.CARDS_TOKEN }}
-        run: |
-          if [ -n "$CARDS_TOKEN" ]; then
-            echo "enabled=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "enabled=false" >> "$GITHUB_OUTPUT"
-            echo "CARDS_TOKEN is not configured; skipping generation."
-          fi
       - uses: actions/checkout@v7
-        if: steps.config.outputs.enabled == 'true'
-      - uses: pedrocatalao/github-cool-readme@96c8f6e66790ff2456dd547aa7cc5cbf04d2065a # v1.12.0
-        if: steps.config.outputs.enabled == 'true'
         with:
-          token: ${{ secrets.CARDS_TOKEN }}
+          persist-credentials: false
+      - uses: pedrocatalao/github-cool-readme@96c8f6e66790ff2456dd547aa7cc5cbf04d2065a # v1.12.0
+        with:
+          token: ${{ secrets.CARDS_TOKEN || github.token }}
           config: cool-readme.yml
           output: ${{ runner.temp }}/cards
-      - name: Publish generated SVGs on dedicated cards branch
-        if: steps.config.outputs.enabled == 'true'
+      - name: Verify all configured cards
         shell: bash
         run: |
-          if ! ls "$RUNNER_TEMP"/cards/*.svg >/dev/null 2>&1; then
-            echo "No SVG cards generated"
-            exit 1
-          fi
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          from xml.etree import ElementTree
+          root = Path(os.environ["RUNNER_TEMP"]) / "cards"
+          for card in ("summary", "languages", "contributions", "weekly"):
+              for theme in ("dark", "light"):
+                  path = root / f"{card}-{theme}.svg"
+                  assert path.is_file() and path.stat().st_size > 0, path
+                  assert ElementTree.parse(path).getroot().tag == "{http://www.w3.org/2000/svg}svg", path
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-readme-cards
+          path: ${{ runner.temp }}/cards/*.svg
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: generate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-readme-cards
+          path: ${{ runner.temp }}/cards
+      - name: Publish generated SVGs on dedicated cards branch
+        shell: bash
+        run: |
           git fetch --quiet --depth 1 origin cards:refs/remotes/origin/cards 2>/dev/null || true
           git switch --quiet --orphan cards
           cp "$RUNNER_TEMP"/cards/*.svg .
@@ -55,6 +77,27 @@ jobs:
           git commit --quiet -m 'Update README cards'
           if git rev-parse --quiet --verify origin/cards >/dev/null && git diff --quiet origin/cards HEAD; then
             echo "No changes"
-            exit 0
+          else
+            git push --force-with-lease origin cards
           fi
-          git push --force-with-lease origin cards
+      - name: Enable cards in profile after successful publication
+        shell: bash
+        run: |
+          git fetch --quiet origin main:refs/remotes/origin/main
+          git switch --quiet --detach origin/main
+          python3 - <<'PY'
+          from pathlib import Path
+          file = Path("README.md")
+          text = file.read_text()
+          marker = "<!-- Enable these cards after the first successful Update README cards run.\n"
+          if marker in text:
+              start = text.index(marker)
+              end = text.index("\n-->", start)
+              inner = text[start + len(marker):end]
+              file.write_text(text[:start] + inner + text[end + len("\n-->"):])
+          PY
+          if ! git diff --quiet -- README.md; then
+            git add -- README.md
+            git commit --quiet -m 'Display verified GitHub activity cards'
+            git push origin HEAD:main
+          fi
