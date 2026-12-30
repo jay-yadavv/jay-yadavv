@@ -14,7 +14,6 @@
 
 ## GitHub Activity
 
-<!-- Enable these cards after the first successful Update README cards run.
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jay-yadavv/jay-yadavv/cards/summary-dark.svg">
@@ -35,7 +34,6 @@
     <img src="https://raw.githubusercontent.com/jay-yadavv/jay-yadavv/cards/weekly-light.svg" width="400" alt="Weekly contribution rhythm">
   </picture>
 </p>
--->
 
 <!-- Existing live pixel-art terminal; keep its existing asset and update process. -->
 <img src="./assets/pixel-terminal.svg" width="100%" alt="Live pixel-art terminal showing open, merged and closed pull requests across Fleet, CockroachDB and Meshery" />
