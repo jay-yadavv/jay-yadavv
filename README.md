@@ -35,11 +35,4 @@
   </picture>
 </p>
 
-<!-- Existing live pixel-art terminal; keep its existing asset and update process. -->
-<img src="./assets/pixel-terminal.svg" width="100%" alt="Live pixel-art terminal showing open, merged and closed pull requests across Fleet, CockroachDB and Meshery" />
-
-**Pull requests:** [Fleet](https://github.com/fleetdm/fleet/pulls?q=is%3Apr+author%3Ajay-yadavv) · [CockroachDB](https://github.com/cockroachdb/cockroach/pulls?q=is%3Apr+author%3Ajay-yadavv) · [Meshery](https://github.com/meshery/meshery/pulls?q=is%3Apr+author%3Ajay-yadavv)
-
-**Building now:** [github-widgets](https://github.com/jay-yadavv/github-widgets)
-
 <!-- Activity cards powered by https://github.com/pedrocatalao/github-cool-readme -->
