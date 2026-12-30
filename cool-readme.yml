@@ -1,0 +1,25 @@
+user: jay-yadavv
+show: [summary, languages, contributions, weekly]
+
+count:
+  private: false
+  orgs: true
+  retroactive: false
+
+look:
+  style: classic
+  color: github
+  animations: true
+  background: none
+  border: true
+
+cards:
+  summary:
+    ring: percent
+  languages:
+    count: 6
+  contributions:
+    count: 6
+    open: true
+  weekly:
+    title: Weekly rhythm
